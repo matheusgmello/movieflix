@@ -1,13 +1,15 @@
 package com.movieflix.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "category")
 @Getter
 @Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Category {
 
     @Id
@@ -16,7 +18,6 @@ public class Category {
 
     @Column(length = 100, nullable = false)
     private String name;
-
 
 
 }
