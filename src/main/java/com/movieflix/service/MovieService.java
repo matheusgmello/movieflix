@@ -46,6 +46,7 @@ public class MovieService {
             List<Category> categories = this.findCategories(updatedMovie.getCategories());
             List<Streaming> streamings = this.findStreamings(updatedMovie.getStreamings());
 
+
             Movie movie = optMovie.get();
             movie.setTitle(updatedMovie.getTitle());
             movie.setDescription(updatedMovie.getDescription());
