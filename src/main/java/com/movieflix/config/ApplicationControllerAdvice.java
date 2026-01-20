@@ -17,18 +17,15 @@ public class ApplicationControllerAdvice {
     @ExceptionHandler(UsernameOrPasswordInvalidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String handleNotFoundException(UsernameOrPasswordInvalidException ex) {
-
         return ex.getMessage();
-
     }
 
-    @ExceptionHandler(UsernameOrPasswordInvalidException.class)
+    @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public Map<String, String> handleArgumentNotValidException(MethodArgumentNotValidException ex) {
+    public Map<String, String> handleArgumentoNotValidException(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new HashMap<>();
-        ex.getBindingResult().getFieldErrors().forEach(error ->
-                errors.put(((FieldError) error).getField(), error.getDefaultMessage())
-        );
+        ex.getBindingResult().getAllErrors().forEach(error ->
+                errors.put(((FieldError) error).getField(), error.getDefaultMessage()));
         return errors;
     }
 }
